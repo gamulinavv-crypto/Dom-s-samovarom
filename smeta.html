@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Калькулятор сметы строительства дома с самоваром: позиции, резерв и итог до копейки.">
+  <title>Смета — Дом с самоваром</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /* Тема читается до отрисовки, чтобы страница не мигала светлым фоном. */
+    try {
+      if (localStorage.getItem("dom-samovar-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (error) {
+      /* Локальное хранилище может быть недоступно. */
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержимому</a>
+  <header class="wrap topbar no-print">
+    <a class="brand" href="index.html">Дом с самоваром</a>
+    <nav class="nav" aria-label="Разделы сайта">
+      <a href="index.html">Главная</a>
+      <a href="index.html#etapy">Этапы</a>
+      <a href="smeta.html" aria-current="page">Смета</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Тёмная тема</button>
+    </nav>
+  </header>
+
+  <main id="content" class="wrap">
+    <header>
+      <h1>Смета</h1>
+      <p class="subtitle">Калькулятор строительства. Цены в примере условные — замените их своими и добавьте нужные позиции.</p>
+    </header>
+
+    <noscript>Для расчёта сметы включите JavaScript в браузере.</noscript>
+
+    <section class="panel" aria-labelledby="items-title">
+      <h2 id="items-title">Работы и материалы</h2>
+
+      <div class="table-wrap" tabindex="0"
+           role="region" aria-label="Таблица сметы с горизонтальной прокруткой">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Позиция</th>
+              <th scope="col">Ед. изм.</th>
+              <th scope="col">Количество</th>
+              <th scope="col">Цена за ед., ₽</th>
+              <th scope="col">Сумма</th>
+              <th scope="col" class="no-print">Действие</th>
+            </tr>
+          </thead>
+          <tbody id="items"></tbody>
+        </table>
+      </div>
+
+      <p class="hint no-print">На телефоне таблицу можно прокручивать вбок.</p>
+      <div class="actions no-print">
+        <button class="add" id="add-item" type="button">+ Добавить позицию</button>
+        <button class="ghost" id="reset-estimate" type="button">Вернуть пример</button>
+        <button class="ghost" id="print-estimate" type="button">Печать</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="summary-title">
+      <h2 id="summary-title">Итого по смете</h2>
+
+      <div class="reserve-input">
+        <label for="reserve">Резерв, %</label>
+        <input id="reserve" class="number-field" type="text"
+               inputmode="decimal" value="10" aria-describedby="feedback">
+      </div>
+
+      <p class="feedback" id="feedback" role="status"></p>
+
+      <dl>
+        <div>
+          <dt>Сумма позиций</dt>
+          <dd id="subtotal" class="money"></dd>
+        </div>
+        <div>
+          <dt>Резерв</dt>
+          <dd id="reserve-total" class="money"></dd>
+        </div>
+        <div class="total">
+          <dt>Всего с резервом</dt>
+          <dd id="grand-total" class="money"></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Шаблон одной строки. JavaScript копирует его при добавлении позиции. -->
+    <template id="item-template">
+      <tr>
+        <td><input class="name" type="text" placeholder="Например, водостоки"></td>
+        <td>
+          <select class="unit">
+            <option value="шт.">шт.</option>
+            <option value="м">м</option>
+            <option value="м²">м²</option>
+            <option value="м³">м³</option>
+            <option value="кг">кг</option>
+            <option value="компл.">компл.</option>
+            <option value="рейс">рейс</option>
+          </select>
+        </td>
+        <td>
+          <input class="quantity number-field" type="text"
+                 inputmode="decimal" aria-describedby="feedback">
+        </td>
+        <td>
+          <input class="price number-field" type="text"
+                 inputmode="decimal" aria-describedby="feedback">
+        </td>
+        <td class="line-total money"></td>
+        <td class="no-print"><button class="remove" type="button">Удалить</button></td>
+      </tr>
+    </template>
+  </main>
+
+  <footer class="wrap site-footer no-print">
+    <p>Учебный проект. Цены в примере условные и не являются предложением подрядчика.</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/smeta.js"></script>
+</body>
+</html>
