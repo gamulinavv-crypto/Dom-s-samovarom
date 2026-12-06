@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Дом с самоваром — семейная стройка и калькулятор сметы: позиции, резерв и сохранение в браузере.">
+  <title>Дом с самоваром</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /* Тема читается до отрисовки, чтобы страница не мигала светлым фоном. */
+    try {
+      if (localStorage.getItem("dom-samovar-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (error) {
+      /* Локальное хранилище может быть недоступно. */
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержимому</a>
+  <header class="wrap topbar">
+    <a class="brand" href="index.html">Дом с самоваром</a>
+    <nav class="nav" aria-label="Разделы сайта">
+      <a href="index.html" aria-current="page">Главная</a>
+      <a href="index.html#etapy">Этапы</a>
+      <a href="smeta.html">Смета</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Тёмная тема</button>
+    </nav>
+  </header>
+
+  <main id="content" class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Дом, который считаем сами</h1>
+        <p class="lead">
+          Семейная стройка «Дом с самоваром»: план, материалы и деньги в одном месте.
+          Калькулятор складывает позиции до копейки и держит резерв на то, что всплывёт по ходу работ.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="smeta.html">Открыть смету</a>
+          <a class="button button-ghost" href="#kak">Как устроен расчёт</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg">
+          <rect width="360" height="280" fill="#f3eadf" rx="24"/>
+          <rect x="28" y="168" width="210" height="78" fill="#c5d4b8"/>
+          <polygon points="18,172 132,78 248,172" fill="#344a37"/>
+          <rect x="118" y="196" width="36" height="50" fill="#8e5c32"/>
+          <rect x="58" y="190" width="34" height="28" fill="#fffdf8" stroke="#344a37"/>
+          <rect x="168" y="190" width="34" height="28" fill="#fffdf8" stroke="#344a37"/>
+          <rect x="146" y="108" width="16" height="36" fill="#8b3b2c"/>
+          <ellipse cx="286" cy="214" rx="42" ry="10" fill="#d7cbbc"/>
+          <path d="M262 206c8-46 40-46 48 0" fill="#8e5c32"/>
+          <rect x="268" y="196" width="36" height="16" rx="6" fill="#a86b3c"/>
+          <circle cx="286" cy="168" r="16" fill="#c4844a"/>
+          <path d="M286 146c8-16 6-28-2-40" fill="none" stroke="#fffdf8" stroke-width="3"/>
+          <path d="M300 142c10-12 8-26 0-36" fill="none" stroke="#fffdf8" stroke-width="3"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Что умеет сайт">
+      <article class="panel">
+        <h2>Позиции</h2>
+        <p class="subtitle">Название, единица, количество и цена. Сумма строки считается сразу, как только числа сходятся.</p>
+      </article>
+      <article class="panel">
+        <h2>Резерв</h2>
+        <p class="subtitle">Процент сверху на неучтённое. В примере стоит 10% — поставьте свой, когда смета станет настоящей.</p>
+      </article>
+      <article class="panel">
+        <h2>Память браузера</h2>
+        <p class="subtitle">Правки остаются на этом компьютере после закрытия вкладки. На другой машине смета сама не появится.</p>
+      </article>
+    </section>
+
+    <section class="panel" id="kak" aria-labelledby="how-title">
+      <h2 id="how-title">Как устроен расчёт</h2>
+      <ol class="steps">
+        <li>Каждая строка округляется до копейки, затем строки складываются.</li>
+        <li>Резерв берётся от этой суммы и тоже округляется до копейки.</li>
+        <li>Пустое числовое поле считается нулём. «2,5» и «12 000» — нормальная запись.</li>
+      </ol>
+    </section>
+
+    <section class="panel" id="etapy" aria-labelledby="stages-title">
+      <h2 id="stages-title">Этапы дома</h2>
+      <p class="subtitle">Ориентир, из чего собирается пример в смете. Названия и цены замените своими.</p>
+      <ol class="stage-list">
+        <li><span>01</span><strong>Фундамент</strong><br>Основание дома одним комплектом.</li>
+        <li><span>02</span><strong>Стены</strong><br>Клеёный брус в кубометрах.</li>
+        <li><span>03</span><strong>Кровля</strong><br>Материалы по площади скатов.</li>
+        <li><span>04</span><strong>Доставка</strong><br>Рейсы, без которых брус не приедет.</li>
+      </ol>
+    </section>
+
+    <section class="panel saved" aria-labelledby="saved-title">
+      <h2 id="saved-title">Смета в этом браузере</h2>
+      <p id="saved-summary">Смета в этом браузере ещё не открывалась.</p>
+      <p><a href="smeta.html">Перейти к калькулятору</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>Учебный проект. Цены в примере условные и не являются предложением подрядчика.</p>
+  </footer>
+
+  <noscript>Тема и блок сохранённой сметы заработают, если включить JavaScript. Калькулятор тоже считает в браузере.</noscript>
+  <script src="js/theme.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

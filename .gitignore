@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+node_modules/
+dist/
+data/
+backup/
+.env
+*.sqlite
+*ТЗ_Cursor.md
+*%D0%A2%D0%97_Cursor.md

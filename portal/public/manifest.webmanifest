@@ -1,0 +1,10 @@
+{
+  "name": "Дом с самоваром",
+  "short_name": "Самовар",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5efe5",
+  "theme_color": "#344a37",
+  "lang": "ru",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
